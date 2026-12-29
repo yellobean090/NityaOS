@@ -1,0 +1,13 @@
+# Build output
+build/
+isodir/
+*.iso
+*.bin
+*.o
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
