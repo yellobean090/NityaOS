@@ -53,10 +53,25 @@ static void task_dots_entry(void) {
     }
 }
 
+/* Embedded in the binary on purpose: `strings myos.bin | grep NityaOS`
+ * finds it even in a build where someone has edited out the boot banner
+ * and the `about` command. `used` stops the compiler discarding it. */
+__attribute__((used))
+const char nityaos_signature[] =
+    "NityaOS - created by yellobean090 (YelloBean Studio) - "
+    "https://github.com/yellobean090/NityaOS - MIT License";
+
 void kernel_main(uint32_t magic, uint32_t mbi_addr) {
     vga_init();
-    vga_print("Hello from my own kernel!\n");
-    vga_print("If you can read this, protected mode + C is working.\n\n");
+    vga_set_color(0x0E, 0x00);
+    vga_print("  _   _ _ _             ___  ____  \n");
+    vga_print(" | \\ | (_) |_ _   _  __/ _ \\/ ___| \n");
+    vga_print(" |  \\| | | __| | | |/ _` | | \\___ \\ \n");
+    vga_print(" | |\\  | | |_| |_| | (_| | |_| |__) |\n");
+    vga_print(" |_| \\_|_|\\__|\\__, |\\__,_|\\___/____/ \n");
+    vga_print("                |___/                  \n");
+    vga_set_color(0x0A, 0x00);
+    vga_print(" by yellobean090 | github.com/yellobean090/NityaOS\n\n");
 
     gdt_init();
     vga_print("[ok] GDT loaded\n");
@@ -203,7 +218,7 @@ void kernel_main(uint32_t magic, uint32_t mbi_addr) {
      * so typing commands later won't scroll straight through the GUI. */
     vga_clear();
     vga_set_color(0x0F, 0x00);
-    vga_print("MyOS Desktop - click a titlebar to focus, [X] to close\n\n");
+    vga_print("NityaOS by yellobean090 - click titlebar to focus, [X] to close\n\n");
     gui_init();
     vga_set_cursor(21, 0);
     vga_set_scroll_region(21, 24);

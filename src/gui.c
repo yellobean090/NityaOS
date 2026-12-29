@@ -180,6 +180,7 @@ static void draw_about_window_content(window_t* w) {
     draw_text_at(w->x + 2, w->y + 4, "some C, and some asm.", text_color);
     draw_text_at(w->x + 2, w->y + 6, "Click a titlebar to focus.", text_color);
     draw_text_at(w->x + 2, w->y + 7, "Click [X] to close.", text_color);
+    draw_text_at(w->x + 2, w->y + 8, "NityaOS by yellobean090 (MIT)", text_color);
 }
 
 static void redraw_window(int index) {

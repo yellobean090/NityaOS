@@ -54,6 +54,7 @@ static void cmd_help(void) {
     vga_print("  ps       - list running tasks\n");
     vga_print("  uptime   - ticks since boot\n");
     vga_print("  netinfo  - NIC MAC address + link status\n");
+    vga_print("  about    - who made this\n");
     vga_print("  reboot   - reset the machine\n");
     vga_print("  halt     - stop the CPU\n");
 }
@@ -138,6 +139,12 @@ static void cmd_reboot(void) {
     }
 }
 
+static void cmd_about(void) {
+    vga_print("NityaOS - a from-scratch x86 hobby kernel\n");
+    vga_print("Created by yellobean090 (YelloBean Studio)\n");
+    vga_print("github.com/yellobean090/NityaOS  (MIT License)\n");
+}
+
 static void cmd_halt(void) {
     vga_print("Halted. (safe to close the emulator)\n");
     for (;;) {
@@ -166,6 +173,8 @@ static void shell_execute(char* line) {
         cmd_uptime();
     } else if (str_eq(line, "netinfo")) {
         cmd_netinfo();
+    } else if (str_eq(line, "about")) {
+        cmd_about();
     } else if (str_eq(line, "reboot")) {
         cmd_reboot();
     } else if (str_eq(line, "halt")) {

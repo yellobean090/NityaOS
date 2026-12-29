@@ -44,6 +44,7 @@ id  name
 | `uptime` | Timer ticks since boot (and approximate seconds) |
 | `netinfo` | NIC MAC address and link status |
 | `reboot` | Reset the machine via the 8042 keyboard controller |
+| `about` | Show who made NityaOS |
 | `halt` | Stop the CPU |
 
 ## Building and running
@@ -137,4 +138,6 @@ Worth knowing before you build on top of it:
 
 ## License
 
-No license has been chosen yet. Until one is added, the default is "all rights reserved". If you want others to be able to use and learn from this code, add a `LICENSE` file (MIT is a common choice for hobby projects).
+MIT. See [LICENSE](LICENSE). You're free to use, modify, and redistribute NityaOS, including commercially, as long as the copyright notice and license text stay with it.
+
+Created by **yellobean090** (YelloBean Studio). If you build on this, a credit or a link back is appreciated.
